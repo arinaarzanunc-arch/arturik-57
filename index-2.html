@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Днём Рождения, наш Артурик!</title>
+<meta name="description" content="Праздничная страница и викторина ко дню рождения Артурика">
+<meta property="og:title" content="С Днём Рождения, наш Артурик!">
+<meta property="og:description" content="Пройди викторину и узнай, насколько хорошо ты знаешь именинника!">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 30 C4 4 60 4 60 30 Z' fill='%232f7fd6'/%3E%3Cpath d='M32 8 C26 12 24 22 25 29 L39 29 C40 22 38 12 32 8Z' fill='white'/%3E%3Cpath d='M6 30 L28 50 M58 30 L36 50' stroke='%2312304f' stroke-width='2'/%3E%3Ccircle cx='32' cy='52' r='8' fill='%23ffd2a8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Nunito:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#bfe6ff}
+a{color:#1e5fb4}a:hover{color:#0f3d7a}
+@keyframes fly{0%{left:-12%;top:6%}18%{left:28%;top:26%}36%{left:72%;top:8%}54%{left:84%;top:58%}72%{left:40%;top:72%}88%{left:8%;top:40%}100%{left:-12%;top:6%}}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes drift{0%{transform:translateX(-30px)}50%{transform:translateX(30px)}100%{transform:translateX(-30px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.flyer{position:fixed;width:130px;z-index:50;pointer-events:none;animation:fly 46s ease-in-out infinite}
+.flyer svg{display:block;width:100%;height:auto;transform-origin:50% 10%;animation:sway 3.2s ease-in-out infinite}
+.cloud{animation:drift 14s ease-in-out infinite}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes burst{0%{transform:translateY(0) scaleY(.2);opacity:0}8%{opacity:1}45%{transform:translateY(-72px) scaleY(1);opacity:1}62%{transform:translateY(-92px) scaleY(.3);opacity:0}100%{transform:translateY(-92px) scaleY(.3);opacity:0}}
+@keyframes flash{0%{transform:scale(0);opacity:0}6%{transform:scale(1.4);opacity:1}25%{transform:scale(.4);opacity:0}100%{opacity:0}}
+.spark{animation:burst 3.4s cubic-bezier(.2,.7,.3,1) infinite both}
+.flash{animation:flash 3.4s ease-out infinite both}
+@media (max-width: 640px){.hero{padding:56px 16px 80px!important}.sec{padding:56px 16px!important}.flyer{width:78px}.fw{transform:scale(.55)!important}.stamp{position:static!important;align-self:flex-end;width:96px!important;height:96px!important;font-size:12px!important;margin-top:-6px}.emblem{width:190px!important;height:190px!important}.emblem span:nth-child(2){font-size:56px!important}.nextbtn{align-self:stretch!important}.opt{font-size:16px!important;padding:10px 12px!important;gap:10px!important}.lead{font-size:17px!important}.card{padding:32px 20px!important;box-shadow:6px 6px 0 #12304f!important}.btns a{flex:1 1 100%;text-align:center}.opt .mk{display:none}}
+@media (prefers-reduced-motion: reduce){.flyer,.flyer svg,.cloud,.bob,.spark,.flash{animation:none}.flyer{left:80%;top:12%}.spark,.flash{display:none}}
+
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;box-sizing:border-box;padding:12px 16px;text-align:left;font-family:inherit;font-size:18px;font-weight:700;line-height:1.35;border:3px solid #12304f;border-radius:16px;cursor:pointer;background:#fff;color:#12304f;box-shadow:4px 4px 0 #12304f;transition:transform .1s}
+.opt:hover:not(:disabled){transform:translate(-1px,-1px)}
+.opt:disabled{cursor:default;box-shadow:none}
+.opt.ok{background:#2e9e5b;color:#fff}.opt.bad{background:#d64545;color:#fff}.opt.dim{opacity:.5}
+.opt .let{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-family:'Russo One',sans-serif;font-size:17px}
+.opt .txt{flex:1}.opt .mk{flex:none;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.bigbtn{min-height:48px;padding:12px 26px;font-family:inherit;font-size:18px;font-weight:900;border:3px solid #12304f;border-radius:14px;box-shadow:4px 4px 0 #12304f;cursor:pointer}
+</style>
+</head>
+<body>
+<div style="font-family: 'Nunito', system-ui, sans-serif; color: #12304f; overflow-x: hidden; position: relative">
+
+  <!-- Летающий десантник -->
+  <div class="flyer" aria-hidden="true">
+    <svg viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 78 C8 20 152 20 152 78 Q134 66 116 78 Q98 66 80 78 Q62 66 44 78 Q26 66 8 78 Z" fill="#2f7fd6" stroke="#12304f" stroke-width="3" stroke-linejoin="round"></path>
+      <path d="M80 22 C66 30 60 55 62 71 Q71 66 80 78 Q89 66 98 71 C100 55 94 30 80 22 Z" fill="#ffffff"></path>
+      <path d="M8 78 C8 50 20 34 36 28 C30 42 28 60 30 71 Q19 68 8 78 Z" fill="#ffffff"></path>
+      <path d="M152 78 C152 50 140 34 124 28 C130 42 132 60 130 71 Q141 68 152 78 Z" fill="#ffffff"></path>
+      <path d="M8 78 C8 20 152 20 152 78" fill="none" stroke="#12304f" stroke-width="3"></path>
+      <text x="80" y="60" text-anchor="middle" font-family="'Russo One', sans-serif" font-size="12" fill="#12304f" stroke="#ffffff" stroke-width="3" paint-order="stroke" letter-spacing="0.3">У меня др</text>
+      <g stroke="#12304f" stroke-width="1.6" fill="none">
+        <line x1="10" y1="78" x2="60" y2="140"></line><line x1="44" y1="76" x2="61" y2="140"></line>
+        <line x1="116" y1="76" x2="99" y2="140"></line><line x1="150" y1="78" x2="100" y2="140"></line>
+      </g>
+      <line x1="69" y1="172" x2="60" y2="141" stroke="#6f7d3c" stroke-width="8" stroke-linecap="round"></line>
+      <line x1="91" y1="172" x2="100" y2="141" stroke="#6f7d3c" stroke-width="8" stroke-linecap="round"></line>
+      <circle cx="60" cy="140" r="5" fill="#ffd2a8" stroke="#12304f" stroke-width="2"></circle>
+      <circle cx="100" cy="140" r="5" fill="#ffd2a8" stroke="#12304f" stroke-width="2"></circle>
+      <rect x="64" y="164" width="32" height="36" rx="9" fill="#6f7d3c" stroke="#12304f" stroke-width="2.5"></rect>
+      <circle cx="72" cy="180" r="3.5" fill="#56622c"></circle><circle cx="88" cy="188" r="4" fill="#56622c"></circle><circle cx="84" cy="174" r="2.5" fill="#8a9a4f"></circle>
+      <path d="M73 164 L87 164 L80 176 Z" fill="#ffffff" stroke="#12304f" stroke-width="1.5"></path>
+      <line x1="75" y1="167" x2="85" y2="167" stroke="#1e5fb4" stroke-width="2"></line>
+      <line x1="77" y1="171" x2="83" y2="171" stroke="#1e5fb4" stroke-width="2"></line>
+      <rect x="64" y="191" width="32" height="5" fill="#3b2f20"></rect>
+      <rect x="67" y="198" width="11" height="24" rx="3" fill="#5d6a30" stroke="#12304f" stroke-width="2"></rect>
+      <rect x="82" y="198" width="11" height="24" rx="3" fill="#5d6a30" stroke="#12304f" stroke-width="2"></rect>
+      <rect x="64" y="219" width="15" height="9" rx="3" fill="#1d1d1d"></rect>
+      <rect x="81" y="219" width="15" height="9" rx="3" fill="#1d1d1d"></rect>
+      <circle cx="80" cy="150" r="15" fill="#ffd2a8" stroke="#12304f" stroke-width="2.5"></circle>
+      <path d="M63 146 Q63 128 82 129 Q100 130 97 143 Q80 139 63 146 Z" fill="#1e5fb4" stroke="#12304f" stroke-width="2"></path>
+      <circle cx="70" cy="140" r="3" fill="#ffc531" stroke="#12304f" stroke-width="1"></circle>
+      <circle cx="75" cy="151" r="2" fill="#12304f"></circle><circle cx="86" cy="151" r="2" fill="#12304f"></circle>
+      <path d="M74 157 Q80 162 87 157" fill="none" stroke="#12304f" stroke-width="2" stroke-linecap="round"></path>
+      <circle cx="71" cy="156" r="2.5" fill="#ff9aa2" opacity="0.7"></circle><circle cx="90" cy="156" r="2.5" fill="#ff9aa2" opacity="0.7"></circle>
+    </svg>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" style="position: relative; padding: 96px 24px 120px; text-align: center; background: #bfe6ff; overflow: hidden">
+    <div class="cloud" aria-hidden="true" style="position: absolute; left: 6%; top: 60px; width: 180px; height: 56px; background: #ffffff; border-radius: 40px; box-shadow: 40px -22px 0 6px #ffffff, 90px -8px 0 0 #ffffff"></div>
+    <div class="cloud" aria-hidden="true" style="position: absolute; right: 8%; top: 140px; width: 150px; height: 46px; background: #ffffff; border-radius: 40px; box-shadow: 34px -18px 0 4px #ffffff, 76px -4px 0 0 #ffffff; animation-duration: 18s"></div>
+    <div class="cloud" aria-hidden="true" style="position: absolute; left: 14%; bottom: 70px; width: 120px; height: 38px; background: #ffffff; border-radius: 40px; box-shadow: 28px -14px 0 3px #ffffff; animation-duration: 11s"></div>
+    <div style="position: relative; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
+      <span style="display: inline-block; padding: 10px 22px; background: #ffc531; color: #12304f; border: 3px solid #12304f; border-radius: 999px; font-weight: 900; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 4px 4px 0 #12304f">57 ЭТО УЖЕ НЕ 25</span>
+      <h1 style="margin: 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: clamp(34px, 8vw, 96px); line-height: 1.02; color: #12304f; text-shadow: 4px 4px 0 #ffffff">С Днём Рождения,<br><span style="color: #1e5fb4">наш Артурик!</span></h1>
+      <p style="margin: 0; max-width: 620px; font-size: clamp(18px, 2.2vw, 24px); line-height: 1.45; font-weight: 700">Никто, кроме нас — и никто лучше тебя! Сегодня в небе праздничный десант, и вся команда приземляется к тебе, чтобы пройти испытание на прочность</p>
+      <div class="btns" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 8px">
+        <a href="#pozdravlenie" style="display: inline-block; padding: 16px 28px; min-height: 44px; box-sizing: border-box; background: #1e5fb4; color: #ffffff; border: 3px solid #12304f; border-radius: 16px; font-weight: 900; font-size: 18px; text-decoration: none; box-shadow: 5px 5px 0 #12304f">Читать поздравление</a>
+        <a href="#viktorina" style="display: inline-block; padding: 16px 28px; min-height: 44px; box-sizing: border-box; background: #ffffff; color: #12304f; border: 3px solid #12304f; border-radius: 16px; font-weight: 900; font-size: 18px; text-decoration: none; box-shadow: 5px 5px 0 #12304f">К викторине</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Тельняшка -->
+  <div aria-hidden="true" style="height: 42px; background: repeating-linear-gradient(180deg, #ffffff 0 7px, #1e5fb4 7px 14px); border-top: 3px solid #12304f; border-bottom: 3px solid #12304f"></div>
+
+  <!-- ПОЗДРАВЛЕНИЕ -->
+  <section id="pozdravlenie" class="sec" style="background: #fff8e8; padding: 88px 24px">
+    <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+      <div class="bob" style="flex: 1 1 260px; display: flex; justify-content: center">
+        <div class="emblem" style="width: 240px; height: 240px; border-radius: 50%; background: #1e5fb4; border: 4px solid #12304f; box-shadow: 8px 8px 0 #12304f; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; text-align: center">
+          <span style="font-family: 'Russo One', sans-serif; font-size: 28px; line-height: 1.1">СЛАВА</span>
+          <span style="font-family: 'Russo One', sans-serif; font-size: 72px; line-height: 1; color: #ffc531">ВДВ</span>
+          <span style="font-weight: 900; font-size: 15px; letter-spacing: 0.1em; margin-top: 6px">НИКТО, КРОМЕ НАС</span>
+        </div>
+      </div>
+      <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 52px); color: #12304f">Дорогой наш Артурик!</h2>
+        <div class="lead" style="margin: 0; font-size: 20px; line-height: 1.6"><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0)">Чтобы хаш усвоился на славу у всех собравшихся за столом, каждому предстоит пройти небольшую <b>викторину</b> <b>на знание нашего папули!</b> Самое время выяснить, кто знает тебя лучше всех, а заодно сделать определённые выводы о тех, чьи ответы окажутся далеки от истины.. Проверим, кто действительно достоин звания главного знатока папы!&nbsp;</p></div>
+        <div class="lead" style="margin: 0; font-size: 20px; line-height: 1.6">Правила такие:<br><ul><li>не спрашивать у Артурика&nbsp;<br></li><li>не подглядывать у других</li></ul></div>
+        <p style="margin: 0; font-size: 22px; font-weight: 900; color: #1e5fb4">ПОБЕДИТЕЛЮ ПРИЗ!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРИКАЗ -->
+  <section class="sec" style="background: #6f7d3c; padding: 88px 24px">
+    <div class="card" style="max-width: 820px; margin: 0 auto; position: relative; background: #fffdf5; border: 4px solid #12304f; border-radius: 20px; box-shadow: 10px 10px 0 #12304f; padding: 48px clamp(24px, 5vw, 56px); display: flex; flex-direction: column; gap: 18px">
+      <p style="margin: 0; font-weight: 900; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: #56622c">СОВЕРШЕННО СЕКРЕТНО</p>
+      <h2 style="margin: 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: clamp(30px, 4vw, 44px); color: #12304f">Приказ по праздничной части</h2>
+      <ol class="lead" style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 19px; line-height: 1.5">
+        <li>Объявить сегодняшний день официальным праздником в честь гвардии Артурика</li>
+        <li>Всему составу есть Хаш без исключений</li>
+        <li>Торт уничтожить быстро и слаженно, как на учениях</li>
+        <li>Присутствующим пройти боевую викторину и доказать, что знают именинника лучше всех</li>
+        <li>Забрать главный приз с достоинством и нескрываемым превосходством</li>
+      </ol>
+      <p style="margin: 8px 0 0; font-size: 18px; font-weight: 700">Подписано.&nbsp;</p>
+      <div class="stamp" aria-hidden="true" style="position: absolute; right: 28px; bottom: 24px; width: 120px; height: 120px; border: 4px solid #c8322d; border-radius: 50%; color: #c8322d; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Russo One', sans-serif; font-size: 15px; line-height: 1.15; transform: rotate(-14deg); opacity: 0.85">ПРАЗДНИК<br>УТВЕРЖДЁН</div>
+    </div>
+  </section>
+
+  <div aria-hidden="true" style="height: 42px; background: repeating-linear-gradient(180deg, #ffffff 0 7px, #1e5fb4 7px 14px); border-top: 3px solid #12304f; border-bottom: 3px solid #12304f"></div>
+
+  <!-- ВИКТОРИНА -->
+  <section id="viktorina" class="sec" style="background: #bfe6ff; padding: 88px 24px">
+    <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+      <span style="display: inline-block; padding: 8px 18px; background: #ffffff; border: 3px solid #12304f; border-radius: 999px; font-weight: 900; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">БОЕВАЯ ЗАДАЧА</span>
+      <h2 style="margin: 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: clamp(34px, 5vw, 60px); color: #12304f">Викторина про Артурика</h2>
+      <p style="margin: 0; max-width: 620px; font-size: 20px; line-height: 1.5; font-weight: 700">25 вопросов уже на подлёте!</p>
+      <div id="quiz" aria-live="polite" style="width: 100%; max-width: 760px; box-sizing: border-box; margin-top: 8px; background: #ffffff; border: 4px solid #12304f; border-radius: 24px; box-shadow: 8px 8px 0 #12304f; padding: clamp(20px, 4vw, 40px); text-align: left">
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer style="background: #12304f; color: #ffffff; padding: 56px 24px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center">
+    <p style="margin: 0; font-family: 'Russo One', sans-serif; font-size: clamp(26px, 4vw, 40px)">Слава ВДВ! <span style="color: #ffc531">Ура Артурику!</span></p>
+    <p style="margin: 0; font-size: 17px; color: #cfe3f7">Мягкой посадки в новый год жизни от твоих деток!</p>
+  </footer>
+</div>
+<script>
+const QUIZ = [{"t": "Кем папа мечтал стать, когда вырастет?", "o": ["Пожарным, чтобы все его боялись", "Лётчиком-космонавтом", "Миллионером, чтобы ничего не делать", "Директором завода, чтобы всем раздавать задания"], "a": 1}, {"t": "Сколько классов окончил папа и куда поступил после школы?", "o": ["9 классов, на автомеханика", "8 классов, на слесаря-ремонтника бытовых приборов", "11 классов, на инженера", "7 классов, сразу в бизнес"], "a": 1}, {"t": "По какому предмету у папы была ТВЕРДАЯ пятёрка?", "o": ["Математика", "Английский язык", "Пение", "Окружающий мир"], "a": 2}, {"t": "За какие проделки дедуля ругал папу?", "o": ["За то, что постоянно прогуливал школу", "За то, что украл у соседа деревянный пистолет и подделывал оценки в табеле", "За то, что разбирал домашнюю мебель на запчасти", "За то, что тайком продавал соседям семейное имущество"], "a": 1}, {"t": "Какая кличка была у папы?", "o": ["Артур Артапек", "Артур Арматура", "Артурик Халтурик", "Артур Банка"], "a": 3}, {"t": "Какую вещь папа потерял и до сих пор жалеет?", "o": ["Коллекцию марок", "Первый велосипед", "Любимую игрушку", "Школьный дневник с одними пятёрками"], "a": 0}, {"t": "Сколько прыжков с парашютом совершил папа в аэроклубе?", "o": ["5", "12", "24", "50"], "a": 2}, {"t": "Сколько раз папа что-нибудь себе ломал?", "o": ["Ни разу, сделан из железобетона", "Один раз", "3", "6"], "a": 1}, {"t": "Сколько профессий успел освоить папа за свою жизнь?", "o": ["3", "5", "7", "10"], "a": 3}, {"t": "Сколько времени папа проработал пожарным в Армении?", "o": ["Один месяц", "Полгода", "Один год", "Пять лет – успел стать легендой части"], "a": 2}, {"t": "Что обещал папе командир роты за хорошую службу?", "o": ["Повышение по службе и отдельный кабинет", "Путёвку на море", "Будущее с его дочкой", "Пожизненное освобождение от дежурств"], "a": 2}, {"t": "Как папа однажды проводил свободное время в молодости?", "o": ["Читал книги и занимался саморазвитием", "Пил водку в павильоне", "Играл в шахматы с соседями", "Занимался йогой и медитацией"], "a": 1}, {"t": "Что папа однажды сделал на спор?", "o": ["Переплыл реку", "Пробежал марафон", "Залез на нефтяные вышки", "Провёл сутки без сна"], "a": 2}, {"t": "Сколько человек было в банде, с которой папе пришлось столкнуться после приезда в Армению, и что он так сильно от них защищал?", "o": ["5 человек – свою сумку с документами", "15 человек – подарки сестрам", "30 с лишним человек – свёрток колбасы", "50 человек – деньги"], "a": 2}, {"t": "В какую страну папе лучше не приезжать без лишних волнений, чтобы не столкнуться с депортацией?", "o": ["Германия", "Литва", "Латвия", "Франция"], "a": 1}, {"t": "В каком месте папа не засыпал?", "o": ["В гостинице с пятью звёздами", "В танке", "В самолёте первого класса", "В собственной машине на парковке"], "a": 2}, {"t": "Что папа сделал сразу же после непревзойденной великой дракой со Стеллой?", "o": ["Позвал на помощь маму", "Решил убрать за собой игрушки", "Лег спать", "Пошёл рассказывать всем о своём подвиге"], "a": 2}, {"t": "Во время поездки из Еревана в Москву впереди папы очень медленно ехала машина ДПС. Как же поступил папа?", "o": ["Смиренно продолжил ехать за ними", "Обогнал ДПС, потому что терпение – не его сильная сторона", "Посигналил, чтобы сотрудники поторопились", "Решил подождать, пока они сами свернут с дороги"], "a": 1}, {"t": "На каком необычном мероприятии папа выступал в составе хора перед Алиевым?", "o": ["На партийном собрании во Дворце Ленина с песней «Ядерному миру — нет, нет, нет!»", "На конкурсе молодых талантов с народными песнями", "На концерте в честь Дня Победы с сольным выступлением", "На свадьбе партийного руководителя в качестве свидетеля"], "a": 0}, {"t": "С чем папа ходил на репетиции хора и зачем?", "o": ["С нотами и карандашом, чтобы записывать замечания дирижёра", "С отвёрткой и плоскогубцами, чтобы откручивать наушники для перевода в подлокотниках кресел, чтобы не учить иностранные языки", "С термосом и бутербродами, чтобы подкрепляться между песнями", "С молотком и изолентой, чтобы ремонтировать музыкальное оборудование ради пятёрки в четверти"], "a": 1}, {"t": "На что папа потратил свою первую зарплату?", "o": ["Купил себе синюю куртку", "Отдал маме, попросил положить деньги в сервант, а потом, собравшись в Москву, забрал оттуда в два раза больше", "Купил первую машину", "Пригласил друзей в ресторан и устроил праздник"], "a": 1}, {"t": "С кем папа впервые побывал в кино и какой фильм смотрел?", "o": ["С друзьями на боевике", "С мамой на фильме «Медвежатник»", "С родителями на мультфильме", "Один на комедии"], "a": 1}, {"t": "Когда папа подарил маме бриллиантовое колье с топазами на день рождения, мама удивлённо сказала: «Ничего себе! Я не ожидала!». Что папа сказал ей в ответ?", "o": ["«Я на эти деньги мог купить тонну арматуры»", "«Ну вот такой я молодец»", "«Теперь ты у меня дороже любой стройки»", "«Не переживай, на цемент ещё осталось»"], "a": 0}, {"t": "Сколько лет папа знаком с дядей Артуром?", "o": ["Около 5 лет, только успели подружиться", "10 лет, уже солидный срок", "Почти 30 лет или даже больше, уже не дружба, а совместно нажитое имущество", "С детского сада, практически родственники с пелёнок"], "a": 2}, {"t": "Если бы папа мог на один день стать знаменитостью или занять важную должность, кого бы он выбрал?", "o": ["Президентом, чтобы все слушались", "Главным судьёй Армении, чтобы посадить Пашиняна", "Известным летчиком, чтобы обгонять даже ДПС, но уже с воздуха", "Миллиардером, чтобы больше никогда не работать"], "a": 1}];
+(function () {
+  var LET = ['А', 'Б', 'В', 'Г'];
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  // Салюты
+  var hero = document.querySelector('header.hero');
+  var spots = [
+    { x: '9%', y: '24%', c: '#ff5a5f', c2: '#ffc531', d: 0, k: 1 },
+    { x: '88%', y: '20%', c: '#7b5cff', c2: '#ff7ac8', d: 1.1, k: 1.1 },
+    { x: '28%', y: '13%', c: '#ffc531', c2: '#ff9f1c', d: 2.0, k: 0.75 },
+    { x: '72%', y: '11%', c: '#1e5fb4', c2: '#2fc4b2', d: 0.6, k: 0.85 },
+    { x: '18%', y: '74%', c: '#ff7ac8', c2: '#7b5cff', d: 1.6, k: 0.9 },
+    { x: '82%', y: '70%', c: '#ff9f1c', c2: '#ff5a5f', d: 2.6, k: 1 }
+  ];
+  var fwHtml = spots.map(function (f) {
+    var sparks = '';
+    for (var i = 0; i < 12; i++) {
+      var c = i % 2 ? f.c2 : f.c;
+      sparks += '<span style="position:absolute;left:-2px;top:0;width:4px;height:0;transform:rotate(' + (i * 30) + 'deg)">' +
+        '<span class="spark" style="position:absolute;left:0;top:0;width:5px;height:22px;border-radius:4px;background:' + c + ';box-shadow:0 0 8px ' + c + ';animation-delay:' + f.d + 's"></span></span>';
+    }
+    return '<div class="fw" aria-hidden="true" style="position:absolute;left:' + f.x + ';top:' + f.y + ';width:0;height:0;transform:scale(' + f.k + ');pointer-events:none">' +
+      '<span class="flash" style="position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:' + f.c + ';box-shadow:0 0 24px 8px ' + f.c + ';animation-delay:' + f.d + 's"></span>' + sparks + '</div>';
+  }).join('');
+  hero.insertAdjacentHTML('afterbegin', fwHtml);
+
+  // Викторина
+  var box = document.getElementById('quiz');
+  var idx = 0, picks = [];
+  var RANKS = [
+    [23, 'Гвардии знаток Артурика', 'Никто, кроме вас! Разведка доложила точно — главный приз уже близко.'],
+    [19, 'Офицер', 'Отличная работа! Почти все тайны именинника раскрыты.'],
+    [14, 'Сержант', 'Хороший результат: видно, что хаш с Артуриком вы ели не раз.'],
+    [8, 'Рядовой', 'Кое-что знаете, но до разведчика ещё служить и служить.'],
+    [0, 'Новобранец', 'Похоже, вы знакомы с Артуриком только по фотографиям. Срочно за стол — изучать именинника!']
+  ];
+  function score() { var s = 0; picks.forEach(function (p, i) { if (QUIZ[i] && p === QUIZ[i].a) s++; }); return s; }
+
+  function render() {
+    var total = QUIZ.length, sc = score();
+    if (idx >= total) {
+      var rk = RANKS.filter(function (r) { return sc >= r[0]; })[0];
+      var cells = QUIZ.map(function (q, i) {
+        var ok = picks[i] === q.a;
+        return '<span title="Вопрос ' + (i + 1) + ': ' + (ok ? 'верно' : 'мимо') + '" style="height:44px;border-radius:12px;border:2px solid #12304f;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;background:' + (ok ? '#2e9e5b' : '#d64545') + '">' + (i + 1) + '</span>';
+      }).join('');
+      box.innerHTML =
+        '<div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">' +
+        '<p style="margin:0;font-weight:900;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#56622c">Задание выполнено</p>' +
+        '<p style="margin:0;font-family:\'Russo One\',sans-serif;font-size:clamp(56px,10vw,88px);line-height:1;color:#1e5fb4">' + sc + '<span style="font-size:.45em;color:#12304f"> из ' + total + '</span></p>' +
+        '<p style="margin:0;padding:10px 22px;background:#ffc531;border:3px solid #12304f;border-radius:999px;box-shadow:4px 4px 0 #12304f;font-family:\'Russo One\',sans-serif;font-size:clamp(20px,3vw,26px)">Звание: ' + esc(rk[1]) + '</p>' +
+        '<p style="margin:0;max-width:520px;font-size:19px;line-height:1.5;font-weight:700">' + esc(rk[2]) + '</p>' +
+        '<div style="width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin-top:4px">' + cells + '</div>' +
+        '<p style="margin:0;font-size:15px;color:#4a6078">Зелёные — верные ответы, красные — мимо цели</p>' +
+        '<button type="button" class="bigbtn" id="restart" style="color:#12304f;background:#fff">Пройти заново</button></div>';
+      document.getElementById('restart').onclick = function () { idx = 0; picks = []; render(); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      return;
+    }
+    var q = QUIZ[idx], picked = picks[idx], answered = picked !== undefined;
+    var pct = Math.round((idx + (answered ? 1 : 0)) / total * 100);
+    var opts = q.o.map(function (t, i) {
+      var cls = 'opt', mk = '';
+      if (answered) {
+        if (i === q.a) { cls += ' ok'; mk = i === picked ? 'Верно' : 'Правильный'; }
+        else if (i === picked) { cls += ' bad'; mk = 'Ваш ответ'; }
+        else cls += ' dim';
+      }
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="let">' + LET[i] + '</span><span class="txt">' + esc(t) + '</span><span class="mk">' + mk + '</span></button>';
+    }).join('');
+    var fb = '';
+    if (answered) {
+      var right = picked === q.a;
+      fb = '<div style="display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:16px;border:3px solid #12304f;background:' + (right ? '#e3f6ea' : '#fde8e8') + '">' +
+        '<p style="margin:0;font-family:\'Russo One\',sans-serif;font-size:24px;color:' + (right ? '#1f7a43' : '#b3261e') + '">' + (right ? 'Так точно! Верно!' : 'Мимо цели!') + '</p>' +
+        '<p style="margin:0;font-size:18px;line-height:1.45;font-weight:700;color:#12304f">' + (right ? 'Вы отлично знаете именинника.' : 'Правильный ответ: ' + LET[q.a] + ') ' + esc(q.o[q.a])) + '</p>' +
+        '<button type="button" class="bigbtn nextbtn" id="next" style="align-self:flex-end;color:#fff;background:#1e5fb4">' + (idx === total - 1 ? 'Узнать результат' : 'Следующий вопрос') + '</button></div>';
+    }
+    box.innerHTML =
+      '<div style="display:flex;flex-direction:column;gap:18px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:900;font-size:16px">' +
+      '<span style="color:#1e5fb4">Вопрос ' + (idx + 1) + ' из ' + total + '</span>' +
+      '<span style="padding:6px 14px;background:#ffc531;border:2px solid #12304f;border-radius:999px">Верных: ' + sc + '</span></div>' +
+      '<div style="height:12px;background:#e3eef9;border:2px solid #12304f;border-radius:999px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:#1e5fb4;transition:width .3s"></div></div>' +
+      '<h3 style="margin:4px 0 0;font-family:\'Russo One\',sans-serif;font-weight:400;font-size:clamp(22px,3vw,28px);line-height:1.3;color:#12304f">' + esc(q.t) + '</h3>' +
+      '<div style="display:flex;flex-direction:column;gap:12px">' + opts + '</div>' + fb + '</div>';
+    Array.prototype.forEach.call(box.querySelectorAll('.opt:not(:disabled)'), function (b) {
+      b.onclick = function () { picks[idx] = +b.getAttribute('data-i'); render(); };
+    });
+    var nx = document.getElementById('next');
+    if (nx) { nx.onclick = function () { idx++; render(); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; nx.focus({ preventScroll: true }); }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
